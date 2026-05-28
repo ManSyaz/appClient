@@ -71,18 +71,25 @@
       </div>
 
       <div class="entry-footer">
-        <span class="entry-meta">
+         <span class="entry-meta">
           <i class="bi bi-clock"></i>
           {{ formatDate(entry.createdAt) }}
         </span>
-        <button
-          class="btn-delete"
-          (click)="deleteEntry(entry.id)"
-          title="Delete entry">
-          <i class="bi bi-trash3"></i>
-        </button>
+        <div class="footer-actions">
+          <button
+            class="btn-view"
+            (click)="viewEntry(entry)"
+            title="View details">
+            <i class="bi bi-eye"></i>
+          </button>
+          <button
+            class="btn-delete"
+            (click)="deleteEntry(entry.id)"
+            title="Delete entry">
+            <i class="bi bi-trash3"></i>
+          </button>
+        </div>
       </div>
-
     </div>
   </div>
 
@@ -93,5 +100,12 @@
     [imageAlt]="modalImageAlt"
     (closed)="closeModal()">
   </app-image-modal>
+
+  <!-- Entry detail modal -->
+  <app-entry-detail-modal
+    [isOpen]="detailModalOpen"
+    [entry]="selectedEntry"
+    (closed)="closeDetailModal()">
+  </app-entry-detail-modal>
 
 </div>

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-image-modal',
@@ -12,13 +12,18 @@ export class ImageModalComponent {
   @Input() isOpen: boolean = false;
   @Output() closed = new EventEmitter<void>();
 
+  // ← Listen for Escape key globally
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.isOpen) this.close();
+  }
+
   close(): void {
     this.closed.emit();
   }
 
   onBackdropClick(event: MouseEvent): void {
-    if ((event.target as HTMLElement).classList.contains('modal-backdrop')) {
-      this.close();
-    }
+    // Backdrop click closes — stopPropagation on modal-box prevents this firing inside
+    this.close();
   }
 }

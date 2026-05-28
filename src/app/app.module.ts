@@ -13,6 +13,7 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { EntryFormComponent } from './components/entry-form/entry-form.component';
 import { AdminComponent } from './components/admin/admin.component';
 import { ImageModalComponent } from './components/image-modal/image-modal.component';
+import { EntryDetailComponent } from './components/entry-detail/entry-detail.component';
 
 @NgModule({
   declarations: [
@@ -23,7 +24,8 @@ import { ImageModalComponent } from './components/image-modal/image-modal.compon
     DashboardComponent,
     EntryFormComponent,
     AdminComponent,
-    ImageModalComponent
+    ImageModalComponent,
+    EntryDetailComponent
   ],
   imports: [
     BrowserModule,

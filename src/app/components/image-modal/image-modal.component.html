@@ -1,10 +1,10 @@
+<!-- Replace entire file with this -->
 <div
   class="modal-backdrop"
   *ngIf="isOpen"
-  (click)="onBackdropClick($event)"
-  (keydown.escape)="close()">
+  (click)="onBackdropClick($event)">
 
-  <div class="modal-box">
+  <div class="modal-box" (click)="$event.stopPropagation()">
 
     <!-- Header -->
     <div class="modal-header">
@@ -32,4 +32,5 @@
     </div>
 
   </div>
+
 </div>

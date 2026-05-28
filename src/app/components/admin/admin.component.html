@@ -100,8 +100,15 @@
         <tbody>
           <tr *ngFor="let entry of entries">
             <td>
-              <div class="thumb" *ngIf="entry.imageBase64">
+              <div
+                class="thumb clickable"
+                *ngIf="entry.imageBase64"
+                (click)="openImage(entry)"
+                title="Click to view image">
                 <img [src]="getImageSrc(entry)" [alt]="entry.description">
+                <div class="thumb-overlay">
+                  <i class="bi bi-arrows-fullscreen"></i>
+                </div>
               </div>
               <div class="thumb-placeholder" *ngIf="!entry.imageBase64">
                 <i class="bi bi-image"></i>
@@ -123,6 +130,14 @@
               <span class="desc-cell">{{ entry.description }}</span>
             </td>
             <td class="meta-text">{{ formatDate(entry.createdAt) }}</td>
+            <td>
+              <button
+                class="btn-view"
+                (click)="viewEntry(entry)"
+                title="View details">
+                <i class="bi bi-eye"></i>
+              </button>
+            </td>
             <td>
               <button
                 class="btn-soft-delete"
@@ -201,5 +216,18 @@
     </div>
 
   </div>
+
+  <app-image-modal
+    [isOpen]="modalOpen"
+    [imageSrc]="modalImageSrc"
+    [imageAlt]="modalImageAlt"
+    (closed)="closeModal()">
+  </app-image-modal>
+
+  <app-entry-detail-modal
+    [isOpen]="detailModalOpen"
+    [entry]="selectedEntry"
+    (closed)="closeDetailModal()">
+  </app-entry-detail-modal>
 
 </div>

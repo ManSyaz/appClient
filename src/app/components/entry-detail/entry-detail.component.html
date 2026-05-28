@@ -1,0 +1,85 @@
+<div class="modal-backdrop" *ngIf="isOpen && entry" (click)="onBackdropClick()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="modal-title">
+        <div class="title-icon">
+          <i class="bi bi-journal-text"></i>
+        </div>
+        <div>
+          <h2>Entry Details</h2>
+          <p class="modal-subtitle">{{ formatDate(entry!.entryDate) }}</p>
+        </div>
+      </div>
+      <button class="modal-close" (click)="close()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+
+      <!-- Image section -->
+      <div class="image-section" *ngIf="entry!.imageBase64">
+        <img [src]="getImageSrc()" [alt]="entry!.description" class="detail-image">
+      </div>
+
+      <!-- No image -->
+      <div class="no-image" *ngIf="!entry!.imageBase64">
+        <i class="bi bi-image"></i>
+        <span>No image attached</span>
+      </div>
+
+      <!-- Info section -->
+      <div class="info-section">
+
+        <div class="info-row">
+          <div class="info-label">
+            <i class="bi bi-calendar3"></i>
+            Entry Date
+          </div>
+          <div class="info-value">{{ formatDate(entry!.entryDate) }}</div>
+        </div>
+
+        <div class="info-row" *ngIf="entry!.username">
+          <div class="info-label">
+            <i class="bi bi-person"></i>
+            Submitted by
+          </div>
+          <div class="info-value">
+            <div class="user-chip">
+              <div class="user-avatar">{{ entry!.username.charAt(0).toUpperCase() }}</div>
+              {{ entry!.username }}
+            </div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">
+            <i class="bi bi-clock"></i>
+            Created At
+          </div>
+          <div class="info-value">{{ formatDate(entry!.createdAt) }}</div>
+        </div>
+
+        <div class="description-section">
+          <div class="info-label">
+            <i class="bi bi-text-left"></i>
+            Description
+          </div>
+          <div class="description-text">{{ entry!.description }}</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button class="btn-close-modal" (click)="close()">
+        Close
+      </button>
+    </div>
+
+  </div>
+</div>

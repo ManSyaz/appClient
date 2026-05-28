@@ -89,6 +89,7 @@
   gap: 20px;
 }
 
+/* ── Card ── */
 .entry-card {
   background: #fff;
   border-radius: 16px;
@@ -96,6 +97,8 @@
   overflow: hidden;
   box-shadow: 0 2px 12px rgba(24, 95, 165, 0.06);
   transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;           /* ← added */
+  flex-direction: column;  /* ← added */
 }
 
 .entry-card:hover {
@@ -108,13 +111,28 @@
   transform: scale(0.98);
 }
 
+/* ── Image ── */
 .entry-image {
   position: relative;
   overflow: hidden;
+  height: 180px;      /* ← added fixed height */
+  flex-shrink: 0;     /* ← added */
+}
+
+.entry-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* ← crops to fit, no stretch */
+  display: block;
+  transition: transform 0.3s ease;
 }
 
 .entry-image.clickable {
   cursor: pointer;
+}
+
+.entry-image.clickable:hover img {
+  transform: scale(1.04);  /* ← zoom on hover */
 }
 
 .entry-image.clickable:hover .image-overlay {
@@ -134,6 +152,7 @@
   font-size: 1.6rem;
 }
 
+/* ── Placeholder ── */
 .entry-image-placeholder {
   display: flex;
   flex-direction: column;
@@ -145,6 +164,7 @@
   background: #f0f4ff;
   color: #b5d4f4;
   font-size: 2rem;
+  flex-shrink: 0;  /* ← added */
 }
 
 .entry-image-placeholder span {
@@ -152,6 +172,7 @@
   color: #adb5bd;
 }
 
+/* ── Card body ── */
 .entry-body {
   padding: 16px 16px 8px;
 }
@@ -177,13 +198,14 @@
   overflow: hidden;
 }
 
+/* ── Card footer ── */
 .entry-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 10px 16px 14px;
   border-top: 1px solid #f0f4ff;
-  margin-top: 8px;
+  margin-top: auto;  /* ← pushes footer to bottom of card */
 }
 
 .entry-meta {
@@ -221,4 +243,26 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-view {
+  background: none;
+  border: none;
+  color: #378ADD;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+  font-size: 0.95rem;
+}
+
+.btn-view:hover {
+  background: #e6f1fb;
+  color: #185FA5;
 }

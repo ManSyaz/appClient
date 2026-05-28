@@ -15,6 +15,7 @@ const routes: Routes = [
   { path: 'dashboard', component: DashboardComponent,  canActivate: [AuthGuard] },
   { path: 'new-entry', component: EntryFormComponent,  canActivate: [AuthGuard] },  
   { path: 'admin',     component: AdminComponent,      canActivate: [AdminGuard] },
+  { path: 'entry/:id', component: EntryFormComponent,  canActivate: [AuthGuard] },
   { path: '**',        redirectTo: 'login' }
 ];
 

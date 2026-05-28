@@ -20,6 +20,9 @@ export class DashboardComponent implements OnInit {
   modalImageSrc = '';
   modalImageAlt = ''
 
+  detailModalOpen = false;
+  selectedEntry: Entry | null = null;
+
   constructor(
     public authService: AuthService,
     private entryService: EntryService,
@@ -82,5 +85,15 @@ export class DashboardComponent implements OnInit {
     this.modalOpen = false;
     this.modalImageSrc = '';
     this.modalImageAlt = '';
+  }
+
+  viewEntry(Entry: Entry): void {
+    this.selectedEntry = Entry;
+    this.detailModalOpen = true;
+  }
+
+  closeDetailModal(): void {
+    this.detailModalOpen = false;
+    this.selectedEntry = null;
   }
 }

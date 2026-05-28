@@ -33,6 +33,13 @@ export class AdminComponent implements OnInit {
 
   successMessage = '';
 
+  modalOpen = false;
+  modalImageSrc = '';
+  modalImageAlt = '';
+
+  detailModalOpen = false;
+  selectedEntry: Entry | null = null;
+
   private usersApiUrl = 'http://localhost:5012/api/users';
 
   constructor(
@@ -118,6 +125,29 @@ export class AdminComponent implements OnInit {
   showSuccess(msg: string): void {
     this.successMessage = msg;
     setTimeout(() => this.successMessage = '', 3000);
+  }
+
+  openImage(entry: Entry): void {
+    if(!entry.imageBase64 || !entry.imageType) return;
+    this.modalImageSrc = this.getImageSrc(entry);
+    this.modalImageAlt = entry.description;
+    this.modalOpen = true;
+  }
+
+  closeModal(): void {
+    this.modalOpen = false;
+    this.modalImageSrc = '';
+    this.modalImageAlt = '';
+  }
+
+  viewEntry(entry: Entry): void {
+    this.selectedEntry = entry;
+    this.detailModalOpen = true;
+  }
+
+  closeDetailModal(): void {
+    this.detailModalOpen = false;
+    this.selectedEntry = null;
   }
 
   get totalEntries(): number { return this.entries.length; }
