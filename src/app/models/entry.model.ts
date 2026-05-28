@@ -4,7 +4,7 @@ export interface Entry {
     username: string;
     entryDate: string;
     description: string;
-    imageBase64: string;
+    imageBase64?: string;
     imageType?: string;
     createdAt: Date;
 }
@@ -12,6 +12,6 @@ export interface Entry {
 export interface CreateEntryRequest {
     entryDate: string;
     description: string;
-    imageBase64: string;
+    imageBase64?: string;
     imageType?: string;
 }

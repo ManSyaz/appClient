@@ -1,0 +1,205 @@
+<div class="page-container">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div>
+      <h1><i class="bi bi-shield-check"></i> Admin Panel</h1>
+      <p class="page-subtitle">Manage all entries and users</p>
+    </div>
+  </div>
+
+  <!-- Success toast -->
+  <div class="toast-success" *ngIf="successMessage">
+    <i class="bi bi-check-circle-fill"></i>
+    {{ successMessage }}
+  </div>
+
+  <!-- Stats row -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon entries-icon">
+        <i class="bi bi-journal-text"></i>
+      </div>
+      <div>
+        <div class="stat-value">{{ totalEntries }}</div>
+        <div class="stat-label">Total Entries</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon users-icon">
+        <i class="bi bi-people"></i>
+      </div>
+      <div>
+        <div class="stat-value">{{ totalUsers }}</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon admin-icon">
+        <i class="bi bi-shield-lock"></i>
+      </div>
+      <div>
+        <div class="stat-value">{{ totalAdmins }}</div>
+        <div class="stat-label">Admins</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab switcher -->
+  <div class="tab-bar">
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'entries'"
+      (click)="activeTab = 'entries'">
+      <i class="bi bi-journal-text"></i>
+      All Entries
+      <span class="tab-count">{{ totalEntries }}</span>
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'users'"
+      (click)="activeTab = 'users'">
+      <i class="bi bi-people"></i>
+      All Users
+      <span class="tab-count">{{ totalUsers }}</span>
+    </button>
+  </div>
+
+  <!-- ── Entries tab ── -->
+  <div *ngIf="activeTab === 'entries'">
+
+    <div class="alert-error" *ngIf="entriesError">
+      <i class="bi bi-exclamation-circle"></i> {{ entriesError }}
+    </div>
+
+    <div class="loading-wrap" *ngIf="entriesLoading">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p>Loading entries...</p>
+    </div>
+
+    <div class="empty-state" *ngIf="!entriesLoading && entries.length === 0">
+      <div class="empty-icon">
+        <i class="bi bi-journal-x"></i>
+      </div>
+      <h3>No entries found</h3>
+      <p>No entries have been submitted yet.</p>
+    </div>
+
+    <div class="table-card" *ngIf="!entriesLoading && entries.length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>User</th>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Created</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entry of entries">
+            <td>
+              <div class="thumb" *ngIf="entry.imageBase64">
+                <img [src]="getImageSrc(entry)" [alt]="entry.description">
+              </div>
+              <div class="thumb-placeholder" *ngIf="!entry.imageBase64">
+                <i class="bi bi-image"></i>
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                <div class="user-avatar">{{ entry.username.charAt(0).toUpperCase() }}</div>
+                <span>{{ entry.username }}</span>
+              </div>
+            </td>
+            <td>
+              <span class="date-pill">
+                <i class="bi bi-calendar3"></i>
+                {{ formatDate(entry.entryDate) }}
+              </span>
+            </td>
+            <td>
+              <span class="desc-cell">{{ entry.description }}</span>
+            </td>
+            <td class="meta-text">{{ formatDate(entry.createdAt) }}</td>
+            <td>
+              <button
+                class="btn-soft-delete"
+                (click)="softDeleteEntry(entry.id)"
+                title="Soft delete this entry">
+                <i class="bi bi-trash3"></i>
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- ── Users tab ── -->
+  <div *ngIf="activeTab === 'users'">
+
+    <div class="alert-error" *ngIf="usersError">
+      <i class="bi bi-exclamation-circle"></i> {{ usersError }}
+    </div>
+
+    <div class="loading-wrap" *ngIf="usersLoading">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p>Loading users...</p>
+    </div>
+
+    <div class="empty-state" *ngIf="!usersLoading && users.length === 0">
+      <div class="empty-icon"><i class="bi bi-people"></i></div>
+      <h3>No users found</h3>
+    </div>
+
+    <div class="table-card" *ngIf="!usersLoading && users.length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Joined</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>
+              <div class="user-cell">
+                <div class="user-avatar"
+                     [class.avatar-admin]="user.role === 'Admin'">
+                  {{ user.username.charAt(0).toUpperCase() }}
+                </div>
+                <span>{{ user.username }}</span>
+              </div>
+            </td>
+            <td class="meta-text">{{ user.email }}</td>
+            <td>
+              <span class="role-badge" [ngClass]="getRoleBadgeClass(user.role)">
+                {{ user.role }}
+              </span>
+            </td>
+            <td class="meta-text">{{ formatDate(user.createdAt) }}</td>
+            <td>
+              <button
+                class="btn-soft-delete"
+                (click)="softDeleteUser(user.id, user.username)"
+                [disabled]="user.role === 'Admin'"
+                [title]="user.role === 'Admin' ? 'Cannot deactivate admin' : 'Deactivate user'">
+                <i class="bi bi-person-x"></i>
+                Deactivate
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

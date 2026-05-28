@@ -1,0 +1,35 @@
+<div
+  class="modal-backdrop"
+  *ngIf="isOpen"
+  (click)="onBackdropClick($event)"
+  (keydown.escape)="close()">
+
+  <div class="modal-box">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <span class="modal-title">
+        <i class="bi bi-image"></i> Image Preview
+      </span>
+      <button class="modal-close" (click)="close()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- Image -->
+    <div class="modal-body">
+      <img [src]="imageSrc" [alt]="imageAlt" class="modal-image">
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <a [href]="imageSrc" [download]="imageAlt" class="btn-download">
+        <i class="bi bi-download"></i> Download
+      </a>
+      <button class="btn-close-modal" (click)="close()">
+        Close
+      </button>
+    </div>
+
+  </div>
+</div>

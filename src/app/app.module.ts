@@ -9,13 +9,21 @@ import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { EntryFormComponent } from './components/entry-form/entry-form.component';
+import { AdminComponent } from './components/admin/admin.component';
+import { ImageModalComponent } from './components/image-modal/image-modal.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
     RegisterComponent,
-    NavbarComponent
+    NavbarComponent,
+    DashboardComponent,
+    EntryFormComponent,
+    AdminComponent,
+    ImageModalComponent
   ],
   imports: [
     BrowserModule,

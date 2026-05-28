@@ -1,0 +1,97 @@
+<div class="page-container">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div>
+      <h1>My Entries</h1>
+      <p class="page-subtitle">
+        Welcome back, <strong>{{ authService.currentUser?.username }}</strong>
+      </p>
+    </div>
+    <button class="btn-primary" (click)="goToNewEntry()">
+      <i class="bi bi-plus-lg"></i>
+      New Entry
+    </button>
+  </div>
+
+  <!-- Error -->
+  <div class="alert-error" *ngIf="errorMessage">
+    <i class="bi bi-exclamation-circle"></i> {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-wrap" *ngIf="isLoading">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p>Loading your entries...</p>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="!isLoading && entries.length === 0">
+    <div class="empty-icon">
+      <i class="bi bi-journal-x"></i>
+    </div>
+    <h3>No entries yet</h3>
+    <p>Start by creating your first entry</p>
+    <button class="btn-primary" (click)="goToNewEntry()">
+      <i class="bi bi-plus-lg"></i> Create Entry
+    </button>
+  </div>
+
+  <!-- Entry cards grid -->
+  <div class="entries-grid" *ngIf="!isLoading && entries.length > 0">
+    <div
+      class="entry-card"
+      *ngFor="let entry of entries"
+      [class.deleting]="deleteSuccessId === entry.id">
+
+      <!-- Image -->
+      <div
+        class="entry-image clickable"
+        *ngIf="entry.imageBase64"
+        (click)="openImage(entry)"
+        title="Click to view image">
+        <img [src]="getImageSrc(entry)" [alt]="entry.description">
+        <div class="image-overlay">
+          <i class="bi bi-arrows-fullscreen"></i>
+        </div>
+      </div>
+
+      <!-- No image placeholder -->
+      <div class="entry-image-placeholder" *ngIf="!entry.imageBase64">
+        <i class="bi bi-image"></i>
+        <span>No image</span>
+      </div>
+
+      <div class="entry-body">
+        <div class="entry-date">
+          <i class="bi bi-calendar3"></i>
+          {{ formatDate(entry.entryDate) }}
+        </div>
+        <p class="entry-description">{{ entry.description }}</p>
+      </div>
+
+      <div class="entry-footer">
+        <span class="entry-meta">
+          <i class="bi bi-clock"></i>
+          {{ formatDate(entry.createdAt) }}
+        </span>
+        <button
+          class="btn-delete"
+          (click)="deleteEntry(entry.id)"
+          title="Delete entry">
+          <i class="bi bi-trash3"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Image modal -->
+  <app-image-modal
+    [isOpen]="modalOpen"
+    [imageSrc]="modalImageSrc"
+    [imageAlt]="modalImageAlt"
+    (closed)="closeModal()">
+  </app-image-modal>
+
+</div>

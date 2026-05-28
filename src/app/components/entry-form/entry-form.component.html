@@ -1,0 +1,96 @@
+<div class="page-container">
+  <div class="form-wrap">
+
+    <!-- Header -->
+    <div class="form-header">
+      <button class="btn-back" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i>
+      </button>
+      <div>
+        <h1>New Entry</h1>
+        <p class="page-subtitle">Record a date, note, and optional image</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+
+      <!-- Alerts -->
+      <div class="alert-error" *ngIf="errorMessage">
+        <i class="bi bi-exclamation-circle"></i> {{ errorMessage }}
+      </div>
+      <div class="alert-success" *ngIf="successMessage">
+        <i class="bi bi-check-circle"></i> {{ successMessage }}
+      </div>
+
+      <!-- Date -->
+      <div class="form-group">
+        <label class="form-label">
+          <i class="bi bi-calendar3"></i> Entry Date
+        </label>
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="entryDate"
+          [disabled]="isLoading">
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label class="form-label">
+          <i class="bi bi-text-left"></i> Description
+        </label>
+        <textarea
+          class="form-control textarea"
+          [(ngModel)]="description"
+          placeholder="Write your entry here..."
+          rows="5"
+          [disabled]="isLoading">
+        </textarea>
+      </div>
+
+      <!-- Image upload -->
+      <div class="form-group">
+        <label class="form-label">
+          <i class="bi bi-image"></i> Image
+          <span class="optional-tag">optional</span>
+        </label>
+
+        <!-- Preview -->
+        <div class="image-preview" *ngIf="imagePreview">
+          <img [src]="imagePreview" alt="Preview">
+          <button class="remove-image" (click)="removeImage()" type="button">
+            <i class="bi bi-x-circle-fill"></i>
+          </button>
+        </div>
+
+        <!-- Upload area -->
+        <label class="upload-area" *ngIf="!imagePreview" for="imageInput">
+          <i class="bi bi-cloud-arrow-up"></i>
+          <span class="upload-title">Click to upload image</span>
+          <span class="upload-sub">PNG, JPG, WEBP up to 5MB</span>
+          <input
+            id="imageInput"
+            type="file"
+            accept="image/*"
+            (change)="onImageSelected($event)"
+            hidden>
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <button
+        class="btn-submit"
+        (click)="onSubmit()"
+        [disabled]="isLoading">
+        <span *ngIf="!isLoading">
+          <i class="bi bi-check-lg"></i> Save Entry
+        </span>
+        <span *ngIf="isLoading">
+          <span class="spinner-border spinner-border-sm me-2"></span>
+          Saving...
+        </span>
+      </button>
+
+    </div>
+  </div>
+</div>
